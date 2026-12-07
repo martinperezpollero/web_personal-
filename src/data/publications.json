@@ -111,6 +111,8 @@
       { "family": "Rojas Torres", "given": "C." }
     ],
     "issued": { "date-parts": [[2024]] },
+    "volume": "74",
+    "page": "148-163",
     "ISSN": "2448-5144",
     "URL": "https://desacatos.ciesas.edu.mx/index.php/Desacatos/article/view/2747/1728"
   },
@@ -125,6 +127,7 @@
     ],
     "issued": { "date-parts": [[2024]] },
     "volume": "83",
+    "page": "13-32",
     "ISSN": "1135-805X",
     "DOI": "10.60940/EducacioSocialn83id419366"
   },
@@ -204,10 +207,10 @@
       { "family": "Pérez Pollero", "given": "Martín" }
     ],
     "editor": [
-      { "literal": "Observatic" }
+      { "family": "Rivoir", "given": "Ana Laura" }
     ],
     "issued": { "date-parts": [[2016]] },
-    "publisher": "Universidad de la República",
+    "publisher": "Observatic, FCS-Udelar",
     "publisher-place": "Uruguay",
     "page": "90-95",
     "ISBN": "978-9974-01371-1"
@@ -224,6 +227,7 @@
     ],
     "issued": { "date-parts": [[2013]] },
     "number-of-pages": "152",
+    "publisher": "AGESIC-Observatic",
     "publisher-place": "Montevideo",
     "ISBN": "9789974767874"
   },
