@@ -11,6 +11,7 @@ const t = ui[lang];
 
 <header class="site-header">
   <a class="site-name" href={`/${lang}/`}>{SITE_NAME}</a>
+  <LanguageSelector path={path} />
   <nav aria-label={t['nav.aria']}>
     {
       NAV.map((item) =>
@@ -21,10 +22,9 @@ const t = ui[lang];
             <span class="sr-only">{t['cv.newtab']}</span>
           </a>
         ) : (
-          <a href={`/${lang}/${item[lang]}/`}>{t[`nav.${item.key}`]}</a>
+          <a href={`/${lang}/${item[lang]}/`} aria-current={path === `/${lang}/${item[lang]}/` ? 'page' : undefined}>{t[`nav.${item.key}`]}</a>
         )
       )
     }
   </nav>
-  <LanguageSelector path={path} />
 </header>

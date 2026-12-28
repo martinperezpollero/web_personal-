@@ -89,10 +89,20 @@ a:hover { text-decoration: none; }
   text-decoration: none;
   margin-right: auto;
 }
+/* Nombre e idioma comparten el primer renglón; el menú va siempre en el
+   segundo, y si no entra (celular angosto) baja de línea en vez de salirse. */
 .site-header nav {
+  flex-basis: 100%;
   display: flex;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
   font-size: var(--text-sm);
+}
+.site-header nav a { white-space: nowrap; }
+.site-header nav [aria-current="page"] {
+  color: var(--color-fg);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
 }
 
 /* ---- Selector de idioma ---------------------------------- */
@@ -254,6 +264,12 @@ article:last-of-type { border-bottom: 0; }
 .section-head h2 { border-bottom: none; padding-bottom: 0; }
 .home-list { list-style: none; padding-left: 0; }
 .home-list li + li { margin-top: var(--space-2); }
+
+/* La pregunta que cierra la home: es una invitación, no una sección más, así
+   que va en Fraunces y sin filete. */
+.home-question { margin-top: var(--space-16); }
+.home-question h2 { font-size: var(--text-2xl); text-wrap: balance; }
+.home-question > * + * { margin-top: var(--space-3); }
 
 /* Símbolo de carta junto al h1 de una página (ej. el cruce de senderos de
    "colaboremos"): mismo color que el título, currentColor. */

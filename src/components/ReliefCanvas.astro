@@ -8,11 +8,16 @@
   progresivo — sin JS el <canvas> queda vacío y no cambia nada del contenido
   ni del layout. No hay animación; se dibuja una vez y se recalcula solo al
   redimensionar. Colores y grosor salen de tokens.css
-  (--relief-line, --relief-weight, --relief-opacity).
+  (--relief-line, --relief-weight, --relief-opacity). El terreno de cada
+  página sale de su semilla (RELIEF_SEED en consts.ts).
 */
+interface Props {
+  seed: number;
+}
+const { seed } = Astro.props;
 ---
 
-<canvas id="relief" aria-hidden="true"></canvas>
+<canvas id="relief" aria-hidden="true" data-seed={seed}></canvas>
 
 <style>
   #relief {
@@ -50,13 +55,13 @@
     return fbm(wx, wy, seed);
   }
 
-  const SEED = 7;      // fijo: el hub siempre tiene el mismo terreno
   const SCALE = 2.4;   // unidades de ruido a lo ancho del viewport
   const LEVELS = 11;   // curvas; trazo uniforme, sin curvas índice
 
   function draw() {
     const canvas = document.getElementById("relief") as HTMLCanvasElement | null;
     if (!canvas) return;
+    const seed = Number(canvas.dataset.seed) || 7; // fija por página: siempre el mismo terreno
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -78,7 +83,7 @@
     let min = Infinity, max = -Infinity;
     for (let y = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++) {
-        const v = fieldAt((x * cell / w) * SCALE, (y * cell / h) * SCALE * (h / w), SEED);
+        const v = fieldAt((x * cell / w) * SCALE, (y * cell / h) * SCALE * (h / w), seed);
         grid[y * cols + x] = v;
         if (v < min) min = v;
         if (v > max) max = v;

@@ -21,6 +21,8 @@ const T = {
     again: 'de nuevo',
     done: '¡carta completa!',
     of: 'de',
+    ok: 'correcto',
+    wrong: 'no coincide, probá de nuevo',
     nojs: 'Este mini-juego necesita JavaScript.',
   },
   en: {
@@ -28,6 +30,8 @@ const T = {
     again: 'again',
     done: 'legend complete!',
     of: 'of',
+    ok: 'correct',
+    wrong: 'not a match, try again',
     nojs: 'This mini-game needs JavaScript.',
   },
 }[lang];
@@ -109,6 +113,9 @@ const pairs = [
       }
     </ul>
   </div>
+
+  {/* Aviso para lectores de pantalla: aciertos y errores (lo visual es color y movimiento). */}
+  <p class="mlg-live sr-only" role="status" data-ok={T.ok} data-wrong={T.wrong}></p>
 
   <div class="mlg-foot">
     <span class="mlg-status" data-of={T.of} data-done={T.done}>0 {T.of} {pairs.length}</span>
@@ -209,6 +216,7 @@ const pairs = [
     const symbolsCol = root.querySelector<HTMLElement>('.mlg-col--symbols')!;
     const status = root.querySelector<HTMLElement>('.mlg-status')!;
     const again = root.querySelector<HTMLButtonElement>('.mlg-again')!;
+    const live = root.querySelector<HTMLElement>('.mlg-live')!;
     const total = Number(root.dataset.total || '0');
     const ofWord = status.dataset.of || 'of';
     const doneWord = status.dataset.done || 'done';
@@ -224,6 +232,14 @@ const pairs = [
         [items[i], items[j]] = [items[j], items[i]];
       }
       items.forEach((el) => symbolsCol.appendChild(el));
+    }
+
+    // Se vacía antes de escribir: si el mensaje se repite, igual se anuncia.
+    let lt: number | undefined;
+    function announce(msg: string) {
+      live.textContent = '';
+      window.clearTimeout(lt);
+      lt = window.setTimeout(() => (live.textContent = msg), 60);
     }
 
     function setStatus() {
@@ -307,14 +323,19 @@ const pairs = [
       if (oneFeature && a.dataset.id === b.dataset.id) {
         a.dataset.matched = 'true';
         b.dataset.matched = 'true';
+        a.setAttribute('aria-disabled', 'true');
+        b.setAttribute('aria-disabled', 'true');
         a.setAttribute('aria-pressed', 'false');
         const feat = a.classList.contains('mlg-feature') ? a : b;
         const sym = a.classList.contains('mlg-feature') ? b : a;
         drawLink(feat, sym);
         matched++;
         setStatus();
+        const name = feat.querySelector('.mlg-feature-name')?.textContent ?? '';
+        announce(`${name}: ${live.dataset.ok}. ${status.textContent}`);
         selected = null;
       } else {
+        announce(live.dataset.wrong || '');
         b.classList.add('mlg-wrong');
         a.classList.add('mlg-wrong');
         setTimeout(() => {
@@ -326,7 +347,10 @@ const pairs = [
     }
 
     function wire() {
-      root.querySelectorAll<Item>('.mlg-item').forEach((el) => el.addEventListener('click', onClick));
+      root.querySelectorAll<Item>('.mlg-item').forEach((el) => {
+        el.setAttribute('aria-pressed', 'false');
+        el.addEventListener('click', onClick);
+      });
     }
 
     function reset() {
@@ -335,12 +359,16 @@ const pairs = [
       svg.querySelectorAll('line').forEach((l) => l.remove());
       root.querySelectorAll<HTMLElement>('.mlg-item').forEach((el) => {
         delete el.dataset.matched;
+        el.removeAttribute('aria-disabled');
         el.setAttribute('aria-pressed', 'false');
       });
       delete status.dataset.complete;
       again.hidden = true;
       shuffleSymbols();
       setStatus();
+      live.textContent = '';
+      // «de nuevo» se oculta: el foco vuelve al tablero en vez de perderse.
+      root.querySelector<HTMLElement>('.mlg-item')?.focus();
     }
 
     // init

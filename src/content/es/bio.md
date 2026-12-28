@@ -18,6 +18,12 @@ corta: >-
   Comunicación para el Desarrollo Humano (Universidad de Deusto). Investiga
   desigualdad lúdica y derecho al juego, con foco en biografías lúdicas y
   diseño de dispositivos lúdicos.
+# `pregunta`: cierra la home. Confirmado por Martín (28/12/2026).
+pregunta:
+  titulo: "¿A qué jugabas a los ocho años?"
+  texto: "Dónde, con quién, hasta qué hora. Si te acordás, contame. Es una charla: no forma parte de mi investigación."
+  enlace: "contame a qué jugabas"
+  asunto: "A los ocho años jugaba a…"
 ---
 
 <!-- Texto de Martín (18/09/2026), definitivo. Nota para cuando se revise el

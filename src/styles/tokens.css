@@ -30,11 +30,11 @@
   /* ---- Color ------------------------------------------------------ */
   --color-bg:        #ffffff; /* fondo: blanco puro */
   --color-fg:        #1f2a33; /* texto principal: pizarra */
-  --color-muted:     #71808f; /* texto secundario: fechas, estados, metadatos */
+  --color-muted:     #63717f; /* texto secundario: fechas, estados, metadatos (contraste AA: 5,0) */
   --color-border:    #e4e8eb; /* filetes y separadores */
   --color-accent:    #155a7a; /* enlaces, foco, nombre; azul marino */
   --color-accent-fg: #ffffff; /* texto sobre el acento */
-  --color-pop:       #d9663f; /* naranja de punto trig: estado «En curso» + íconos de publicaciones */
+  --color-pop:       #bf5530; /* (contraste AA: 4,6) naranja de punto trig: estado «En curso» + íconos de publicaciones */
 
   /* ---- Relieve (consumido por ReliefCanvas.astro) --------------- */
   /* Presencia de las curvas = alpha de --relief-line × --relief-opacity.

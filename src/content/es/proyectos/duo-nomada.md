@@ -10,7 +10,7 @@ colaboradores: ["Daniel Pena"]
 logo: "/img/duo-nomada-logo.png"
 coordenada: "34°54′17.999″S 56°12′14.090″O"
 idiomasDisponibles: ["es", "en"]
-orden: 5
+orden: 6
 borrador: false
 ---
 

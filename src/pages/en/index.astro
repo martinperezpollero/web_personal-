@@ -7,7 +7,8 @@ import ReliefMark from '../../components/ReliefMark.astro';
 import Portrait from '../../components/Portrait.astro';
 import Contact from '../../components/Contact.astro';
 import { ui } from '../../i18n/ui';
-import { BASE_COORD } from '../../consts';
+import { enCurso } from '../../lib/estado';
+import { BASE_COORD, EMAIL } from '../../consts';
 import publications from '../../data/publications.json';
 import type { CslItem } from '../../lib/csl';
 
@@ -20,6 +21,7 @@ const pubs = publications as CslItem[];
 const bio = (await getCollection('bioEn'))[0]?.data;
 const linea = bio?.linea?.trim();
 const parrafo = bio?.parrafo?.trim();
+const pregunta = bio?.pregunta;
 ---
 
 <BaseLayout
@@ -49,7 +51,7 @@ const parrafo = bio?.parrafo?.trim();
           {p.data.enlaceExterno ? <a href={p.data.enlaceExterno}>{p.data.titulo}</a> : p.data.titulo}
           <span class="meta meta--dato">
             {' — '}
-            <span class:list={['estado', /curso|progress/i.test(p.data.estado) && 'estado--activo']}>{p.data.estado}</span>
+            <span class:list={['estado', enCurso(p.data.estado) && 'estado--activo']}>{p.data.estado}</span>
           </span>
         </li>
       ))}
@@ -68,4 +70,12 @@ const parrafo = bio?.parrafo?.trim();
     <h2>{ui.en['contact.title']}</h2>
     <Contact />
   </section>
+
+  {pregunta && (
+    <section class="home-question">
+      <h2>{pregunta.titulo}</h2>
+      <p>{pregunta.texto}</p>
+      <p><a href={`mailto:${EMAIL}?subject=${encodeURIComponent(pregunta.asunto)}`}>{pregunta.enlace} →</a></p>
+    </section>
+  )}
 </BaseLayout>

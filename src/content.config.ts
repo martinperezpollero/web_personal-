@@ -51,6 +51,16 @@ const bio = z.object({
   linea: z.string().optional(),
   parrafo: z.string().optional(),
   corta: z.string().optional(),
+  // La pregunta que cierra la home; el enlace abre un correo con ese asunto.
+  // Sin este bloque, la sección no aparece.
+  pregunta: z
+    .object({
+      titulo: z.string(),
+      texto: z.string(),
+      enlace: z.string(),
+      asunto: z.string(),
+    })
+    .optional(),
 });
 
 export const collections = {

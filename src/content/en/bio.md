@@ -7,6 +7,12 @@ parrafo: "I'm on the faculty of the Department of Education at the Universidad C
 # `corta`: third person, for press/committees. Martín's own text (23/09/2026),
 # definitive — written by him directly in English.
 corta: "Martín Pérez Pollero is a faculty member in the Department of Education at the Universidad Católica del Uruguay, where he teaches in the Educational Recreation and Education degree programs, and a PhD candidate in Leisure, Culture and Communication for Human Development (University of Deusto). His research focuses on ludic inequality and the right to play, with an emphasis on ludic biographies and the design of play-based interventions."
+# `pregunta`: closes the home page. Confirmed by Martín (28/12/2026); native check still pending (§5).
+pregunta:
+  titulo: "What did you play when you were eight?"
+  texto: "Where, who with, until what time. If you remember, tell me about it. It's just a conversation, not part of my research."
+  enlace: "tell me what you played"
+  asunto: "When I was eight, I played…"
 ---
 
 <!-- DRAFT — pending Martín's final read and a native-speaker check (§5). -->

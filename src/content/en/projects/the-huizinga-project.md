@@ -6,7 +6,7 @@ resumen: >-
   Scope still undefined (CLAUDE.md §11.1).
 idiomasDisponibles: ["es"]
 mark: "agua"
-orden: 6
+orden: 7
 borrador: true
 ---
 

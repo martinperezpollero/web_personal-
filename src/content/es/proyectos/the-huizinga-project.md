@@ -6,7 +6,7 @@ resumen: >-
   (CLAUDE.md §1 y §11.1). Eso condiciona si va como subdominio o dominio propio.
 idiomasDisponibles: ["es"]
 mark: "agua"
-orden: 6
+orden: 7
 borrador: true
 ---
 

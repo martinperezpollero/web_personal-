@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Coord from '../../../components/Coord.astro';
 import ReliefMark from '../../../components/ReliefMark.astro';
 import { ui } from '../../../i18n/ui';
+import { enCurso } from '../../../lib/estado';
 
 const proyectos = (await getCollection('proyectos'))
   .filter((p) => !p.data.borrador)
@@ -51,7 +52,7 @@ const MARKS: Record<string, string> = {
             )}
           </h2>
           <p class="meta meta--dato">
-            <span class:list={['estado', /curso/i.test(p.data.estado) && 'estado--activo']}>
+            <span class:list={['estado', enCurso(p.data.estado) && 'estado--activo']}>
               {p.data.estado}
             </span>
             {p.data.periodo && <> · {p.data.periodo}</>}

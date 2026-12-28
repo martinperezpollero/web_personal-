@@ -56,6 +56,23 @@ export const OG_IMAGE: Record<Locale, string> = {
   en: '/img/og-en.jpg',
 };
 
+/**
+ * El terreno de fondo de cada página: cada hoja de la carta tiene el suyo
+ * (ReliefCanvas). El número es la semilla del ruido; cambiarlo cambia el
+ * relieve. La clave es la ruta en español: una página y su versión en inglés
+ * son la misma hoja, así que comparten terreno.
+ */
+export const RELIEF_SEED: Record<string, number> = {
+  '/es/': 7,
+  '/es/bio/': 7, // misma base que la home: Montevideo
+  '/es/proyectos/': 23,
+  '/es/publicaciones/': 58,
+  '/es/juego/': 91,
+  '/es/colaboremos/': 134,
+};
+/** Para lo que está fuera de la carta (404). */
+export const RELIEF_SEED_DEFAULT = 404;
+
 /** Correo público: el institucional de la UCU (§2). */
 export const EMAIL = 'martin.perez@ucu.edu.uy';
 
@@ -70,4 +87,4 @@ export const AFFILIATION = 'Universidad Católica del Uruguay';
  * (verificada por ISBN, no hay DOI propio del capítulo).
  */
 export const BIOGRAFIA_LUDICA_URL =
-  'https://www.dykinson.com/libros/cartografia-ludica-un-mapa-vivo-por-explorar/9791370062736/';
+  'https://www.dykinson.com/libros/cartografia-ludica-ensenar-aprender-cuidar-y-transformar-la-cultura-y-la-sociedad-jugando-9791370062736/';

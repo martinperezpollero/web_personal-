@@ -10,12 +10,14 @@
 
   Decorativo: el estado también va escrito al lado. aria-hidden.
 */
+import { enCurso } from '../lib/estado';
+
 interface Props {
   estado: string;
 }
 const { estado } = Astro.props;
 const s = estado.toLowerCase();
-const kind = /curso|progress/.test(s)
+const kind = enCurso(s)
   ? 'trig'
   : /armado|building|armar/.test(s)
     ? 'saddle'

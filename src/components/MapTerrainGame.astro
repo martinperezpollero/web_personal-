@@ -21,6 +21,8 @@ const T = {
     again: 'de nuevo',
     done: 'terreno reconocido',
     of: 'de',
+    ok: 'correcto',
+    wrong: 'no coincide, probá de nuevo',
     nojs: 'Este nivel necesita JavaScript.',
   },
   en: {
@@ -28,6 +30,8 @@ const T = {
     again: 'again',
     done: 'terrain read',
     of: 'of',
+    ok: 'correct',
+    wrong: 'not a match, try again',
     nojs: 'This level needs JavaScript.',
   },
 }[lang];
@@ -90,6 +94,9 @@ const symbolSvg: Record<string, string> = {
       ))
     }
   </ul>
+
+  {/* Aviso para lectores de pantalla: aciertos y errores (lo visual es color y movimiento). */}
+  <p class="mtg-live sr-only" role="status" data-ok={T.ok} data-wrong={T.wrong}></p>
 
   <div class="mtg-foot">
     <span class="mtg-status" data-of={T.of} data-done={T.done}>0 {T.of} {spots.length}</span>
@@ -227,6 +234,7 @@ const symbolSvg: Record<string, string> = {
     const tiles = Array.from(root.querySelectorAll<HTMLButtonElement>('.mtg-tile'));
     const status = root.querySelector<HTMLElement>('.mtg-status')!;
     const again = root.querySelector<HTMLButtonElement>('.mtg-again')!;
+    const live = root.querySelector<HTMLElement>('.mtg-live')!;
     const total = Number(root.dataset.total || '0');
     const ofWord = status.dataset.of || 'of';
     const doneWord = status.dataset.done || 'done';
@@ -237,6 +245,14 @@ const symbolSvg: Record<string, string> = {
       | { tile: HTMLButtonElement; id: string; ghost: HTMLElement | null; sx: number; sy: number; moved: boolean; gw: number; gh: number }
       | null = null;
     let justDragged = false;
+
+    // Se vacía antes de escribir: si el mensaje se repite, igual se anuncia.
+    let lt: number | undefined;
+    function announce(msg: string) {
+      live.textContent = '';
+      window.clearTimeout(lt);
+      lt = window.setTimeout(() => (live.textContent = msg), 60);
+    }
 
     function setStatus() {
       if (solved >= total) {
@@ -252,6 +268,8 @@ const symbolSvg: Record<string, string> = {
     function place(tile: HTMLButtonElement, hs: HTMLButtonElement) {
       hs.dataset.filled = 'true';
       tile.dataset.done = 'true';
+      tile.setAttribute('aria-disabled', 'true');
+      hs.setAttribute('aria-disabled', 'true');
       tile.setAttribute('aria-pressed', 'false');
       const mark = document.createElement('div');
       mark.className = 'mtg-placed';
@@ -281,9 +299,11 @@ const symbolSvg: Record<string, string> = {
       map.appendChild(mark);
       solved++;
       setStatus();
+      announce(`${tile.textContent?.trim()}: ${live.dataset.ok}. ${status.textContent}`);
     }
 
     function shake(tile: HTMLButtonElement) {
+      announce(live.dataset.wrong || '');
       tile.classList.add('mtg-wrong');
       setTimeout(() => tile.classList.remove('mtg-wrong'), 340);
     }
@@ -404,18 +424,23 @@ const symbolSvg: Record<string, string> = {
       map.querySelectorAll('.mtg-placed').forEach((m) => m.remove());
       hotspots.forEach((h) => {
         delete h.dataset.filled;
+        h.removeAttribute('aria-disabled');
         h.classList.remove('is-near');
       });
       tiles.forEach((t) => {
         delete t.dataset.done;
+        t.removeAttribute('aria-disabled');
         t.setAttribute('aria-pressed', 'false');
       });
       delete status.dataset.complete;
       again.hidden = true;
       root.classList.remove('is-active');
       setStatus();
+      live.textContent = '';
+      tiles[0]?.focus();
     }
 
+    tiles.forEach((t) => t.setAttribute('aria-pressed', 'false'));
     again.addEventListener('click', reset);
     setStatus();
   });
