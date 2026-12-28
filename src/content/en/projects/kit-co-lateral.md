@@ -4,7 +4,7 @@ estado: "Finished"
 periodo: "Municipality of Montevideo and UCU — designed 2024–2025, piloted summer 2025–2026"
 resumen: >-
   A play-based kit for drug-use prevention with adolescents, co-designed
-  with the Municipality of Montevideo and UCU (2024–2025): five box games
+  with the Municipality of Montevideo and UCU (2024–2025): five boxed games
   with progressively difficult levels. Game design and project management.
 rol: "game design and project management"
 mark: "cima"
@@ -28,7 +28,7 @@ Municipality of Montevideo and the Universidad Católica del Uruguay: a set
 of tools for drug-use prevention with adolescents. My role on the team was
 game design and project management.
 
-We built it as five box games, with progressively difficult levels, meant
+We built it as five boxed games, with progressively difficult levels, meant
 for sustained groups of adolescents aged 12 to 18: school groups or teams
 who already know each other and share a common activity.
 

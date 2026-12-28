@@ -145,6 +145,7 @@ article:last-of-type { border-bottom: 0; }
 
 /* Único uso del "pop" cálido (tokens.css --color-pop): el estado «En curso». */
 .estado--activo { color: var(--color-pop); }
+.estado { white-space: nowrap; }
 
 /* Nota / marcador de pendiente. */
 .nota { color: var(--color-muted); }

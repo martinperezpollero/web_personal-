@@ -48,7 +48,7 @@ const pregunta = bio?.pregunta;
       {projects.slice(0, 3).map((p) => (
         <li>
           <ReliefMark estado={p.data.estado} />
-          {p.data.enlaceExterno ? <a href={p.data.enlaceExterno}>{p.data.titulo}</a> : p.data.titulo}
+          <a href={p.data.enlaceExterno ?? `/en/projects/#${p.id}`}>{p.data.titulo}</a>
           <span class="meta meta--dato">
             {' — '}
             <span class:list={['estado', enCurso(p.data.estado) && 'estado--activo']}>{p.data.estado}</span>
